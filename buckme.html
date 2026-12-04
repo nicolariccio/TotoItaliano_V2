@@ -6,268 +6,452 @@
 <title>Buckme</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Quicksand:wght@600;700&family=Rubik:wght@700;800&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: Vice City sunset hero with a working phone mock beside the pitch; one fixed dark-plum world. */
+/* Layout idea: a faithful replica of the in-game Buckme phone app, held up against a dim Vice City room, with the game HUD money readout top-right. Single fixed theme, like the game. */
 :root {
-  --ink: #1b0f2e;
-  --panel: #2a1845;
-  --line: #43296b;
-  --text: #fbeee6;
-  --muted: #b9a4d6;
-  --pink: #9b5cff;
-  --teal: #2fe0c8;
-  --gold: #ffc857;
-  --font-display: "Bricolage Grotesque", "Arial Black", sans-serif;
-  --font-body: "DM Sans", system-ui, sans-serif;
+  --brand: #5a3be0;          /* splash + primary button */
+  --brand-deep: #2c1784;     /* primary button rim, card borders */
+  --title: #5b2fd0;          /* header titles, amounts */
+  --lav: #e4daf3;            /* screen background */
+  --sheet: #f6f5f9;          /* header bar, bottom sheet */
+  --ink: #23212b;            /* body text */
+  --grey: #6d6a76;
+  --font-ui: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --font-mark: "Quicksand", "Figtree", sans-serif;
+  --font-hud: "Rubik", "Arial Black", sans-serif;
   color-scheme: dark;
 }
-* { box-sizing: border-box; margin: 0; }
-html, body { background: var(--ink); color: var(--text); font-family: var(--font-body); line-height: 1.5; }
-body { background: radial-gradient(900px 500px at 85% -10%, rgba(255,79,139,.35), transparent 60%), radial-gradient(700px 500px at 0% 20%, rgba(47,224,200,.16), transparent 60%), var(--ink); }
-a { color: inherit; }
-:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-header { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
-.logo { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; letter-spacing: -.02em; }
-.logo b { color: var(--pink); }
-nav { display: flex; gap: 22px; font-size: .95rem; color: var(--muted); }
-nav a { text-decoration: none; }
-nav a:hover { color: var(--text); }
-.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 30px 0 70px; }
-h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: .98; letter-spacing: -.03em; text-wrap: balance; }
-h1 em { font-style: normal; color: var(--teal); }
-.lead { margin-top: 18px; color: var(--muted); font-size: 1.1rem; max-width: 46ch; }
-.cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
-.btn { border: 0; border-radius: 999px; padding: 13px 24px; font: 700 1rem var(--font-body); cursor: pointer; text-decoration: none; display: inline-block; }
-.btn.primary { background: var(--pink); color: #fff; }
-.btn.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 2px var(--line); }
-.btn:hover { filter: brightness(1.1); }
-.disclaimer { margin-top: 22px; font-size: .8rem; color: var(--muted); max-width: 50ch; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: var(--font-ui); color: var(--ink);
+  background:
+    radial-gradient(60% 70% at 15% 30%, rgba(196,140,80,.45), transparent 70%),
+    radial-gradient(50% 60% at 90% 80%, rgba(120,70,40,.35), transparent 70%),
+    linear-gradient(160deg, #3a2a1e, #120d0a 70%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 18px; padding: 24px 16px; min-height: 100%;
+}
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #ffb648; outline-offset: 2px; }
+
+/* HUD */
+.hud { position: fixed; top: 14px; right: 18px; display: grid; gap: 4px; justify-items: end; z-index: 5; }
+.hud div { display: flex; align-items: center; gap: 6px; font: 800 1.35rem var(--font-hud); color: #fff; letter-spacing: -.01em;
+  text-shadow: 0 0 2px #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000; font-variant-numeric: tabular-nums; }
+.hud i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; border: 2px solid currentColor; background: #111; }
+.hud .h-bank i { color: #9b6bff; } .hud .h-cash i { color: #5ce08a; } .hud .h-save i { color: #3fd8d0; }
+.hud svg { width: 12px; height: 12px; }
 
 /* phone */
-.phone { width: 320px; max-width: 100%; margin: 0 auto; background: var(--panel); border: 2px solid var(--line); border-radius: 38px; padding: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 0 8px rgba(255,255,255,.03); }
-.screen { background: var(--ink); border-radius: 26px; padding: 18px 16px 14px; min-height: 560px; display: flex; flex-direction: column; gap: 14px; }
-.top { display: flex; justify-content: space-between; align-items: center; font-size: .8rem; color: var(--muted); }
-.appicon { width: 34px; height: 34px; border-radius: 10px; background: var(--pink); color: #fff; display: grid; place-items: center; font: 800 1.3rem var(--font-display); }
-.apphead { display: flex; align-items: center; gap: 10px; font: 800 1.1rem var(--font-display); }
-.savings { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; font-size: .85rem; }
-.savings b { font: 800 1.2rem var(--font-display); font-variant-numeric: tabular-nums; color: var(--teal); }
-.card { background: linear-gradient(135deg, #9b5cff, #6b2fd6 60%, #3f1d8f); border-radius: 20px; padding: 18px; color: #fff; }
-.card small { opacity: .85; }
-.bal { font-family: var(--font-display); font-weight: 800; font-size: 2.1rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.row2 { display: flex; justify-content: space-between; margin-top: 8px; font-size: .8rem; font-variant-numeric: tabular-nums; }
-.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--panel); padding: 4px; border-radius: 14px; }
-.tab { border: 0; background: transparent; color: var(--muted); font: 700 .8rem var(--font-body); padding: 9px 4px; border-radius: 10px; cursor: pointer; }
-.tab[aria-selected="true"] { background: var(--ink); color: var(--teal); }
-.pane { display: none; flex-direction: column; gap: 10px; flex: 1; }
-.pane.on { display: flex; }
-label { font-size: .75rem; color: var(--muted); display: block; margin-bottom: 4px; }
-input, select { width: 100%; background: var(--panel); border: 1px solid var(--line); color: var(--text); border-radius: 12px; padding: 11px 12px; font: 500 1rem var(--font-body); }
-.go { background: var(--teal); color: #052b26; border: 0; border-radius: 12px; padding: 12px; font: 700 1rem var(--font-body); cursor: pointer; }
-.go:hover { filter: brightness(1.08); }
-.msg { min-height: 1.3em; font-size: .8rem; color: var(--gold); }
-.list { display: flex; flex-direction: column; gap: 8px; overflow: auto; max-height: 190px; }
-.item { display: flex; justify-content: space-between; gap: 10px; background: var(--panel); border-radius: 12px; padding: 10px 12px; font-size: .88rem; font-variant-numeric: tabular-nums; }
-.item span:last-child { font-weight: 700; }
-.pos { color: var(--teal); } .neg { color: var(--pink); }
-.coin { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; background: var(--panel); border-radius: 12px; padding: 9px 12px; font-size: .85rem; font-variant-numeric: tabular-nums; }
-.coin button { border: 0; border-radius: 8px; padding: 6px 10px; font: 700 .75rem var(--font-body); cursor: pointer; background: var(--gold); color: #2b1d00; }
+.phone { width: 380px; max-width: 100%; background: linear-gradient(145deg, #f1eee8, #cfcac2); border-radius: 52px; padding: 58px 12px 64px; position: relative;
+  box-shadow: 0 40px 90px rgba(0,0,0,.65), inset 0 0 0 2px rgba(255,255,255,.6), inset 0 -3px 6px rgba(0,0,0,.15); }
+.phone::before { content: ""; position: absolute; top: 26px; left: 50%; width: 64px; height: 7px; margin-left: -40px; border-radius: 4px; background: #2b2a2a; }
+.phone::after { content: ""; position: absolute; top: 24px; left: 50%; margin-left: 34px; width: 11px; height: 11px; border-radius: 50%; background: #1b1d2a; box-shadow: inset 0 0 0 3px #2f3550; }
+.home-btn { position: absolute; bottom: 22px; left: 50%; width: 34px; height: 16px; margin-left: -17px; border-radius: 10px; background: #2a2828; border: 0; }
+.screen { position: relative; height: 680px; max-height: calc(100vh - 220px); min-height: 560px; overflow: hidden; border-radius: 4px; background: var(--lav); }
+.view { position: absolute; inset: 0; display: none; flex-direction: column; background-color: var(--lav);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Ctext x='8' y='30' font-family='Arial' font-weight='700' font-size='26' fill='%23a27fdd' fill-opacity='.13' transform='rotate(-14 22 22)'%3Eb%3C/text%3E%3C/svg%3E"); }
+.view.on { display: flex; }
 
-section { padding: 60px 0; border-top: 1px solid var(--line); }
-h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.02em; text-wrap: balance; max-width: 20ch; }
-.features { margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-.feat { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
-.feat h3 { font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 6px; }
-.feat p { color: var(--muted); font-size: .95rem; }
-.feat .tag { display: inline-block; font-size: .72rem; font-weight: 700; color: var(--teal); margin-bottom: 10px; }
-.atm { margin-top: 28px; display: grid; gap: 10px; max-width: 640px; }
-.atmrow { display: flex; justify-content: space-between; gap: 12px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; font-variant-numeric: tabular-nums; }
-.atmrow b { color: var(--gold); }
-footer { padding: 30px 0 50px; color: var(--muted); font-size: .8rem; border-top: 1px solid var(--line); }
+/* splash */
+#v-splash { background: var(--brand); align-items: center; justify-content: center; gap: 6px; color: #fff; border: 0; width: 100%; }
+#v-splash svg { width: 132px; height: 132px; }
+.wordmark { font: 700 3rem var(--font-mark); letter-spacing: -.01em; }
 
-@media (max-width: 820px) {
-  .hero { grid-template-columns: 1fr; }
-  nav { display: none; }
+/* header */
+.bar { height: 58px; flex: none; background: var(--sheet); display: flex; align-items: center; padding: 0 14px; border-bottom: 1px solid #ddd6ea; position: relative; }
+.bar h1 { position: absolute; left: 0; right: 0; text-align: center; font: 700 1.15rem var(--font-ui); color: var(--title); pointer-events: none; }
+.back { background: none; border: 0; color: var(--title); width: 34px; height: 34px; display: grid; place-items: center; position: relative; z-index: 1; }
+.back svg { width: 20px; height: 20px; }
+.mini-logo { width: 30px; height: 30px; color: var(--title); }
+.avatars { margin-left: auto; display: flex; }
+.avatars span { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; display: grid; place-items: center; font: 700 .75rem var(--font-ui); color: #fff; }
+.avatars span + span { margin-left: -8px; }
+.av-j { background: linear-gradient(160deg, #8a6a55, #3f3a40); }
+.av-l { background: linear-gradient(160deg, #e889a8, #9a3a6c); }
+
+.scroll { flex: 1; overflow-y: auto; padding: 16px 14px 20px; display: flex; flex-direction: column; gap: 14px; }
+
+/* checking card */
+.bcard { position: relative; overflow: hidden; border-radius: 16px; padding: 14px 14px 12px; color: #fff; border: 0; text-align: left; width: 100%;
+  background: linear-gradient(115deg, #6a33e6 0%, #8a3fe6 45%, #c556e8 85%, #d862e6 100%); min-height: 150px; display: flex; flex-direction: column; }
+.bcard .ghost { position: absolute; left: -26px; top: -18px; width: 210px; height: 210px; color: #ff8ae6; opacity: .45; }
+.bcard .pat { position: absolute; inset: 0; opacity: .35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Ctext x='6' y='21' font-family='Arial' font-weight='700' font-size='18' fill='%23ffffff' fill-opacity='.18'%3Eb%3C/text%3E%3C/svg%3E"); }
+.bcard > *:not(.ghost):not(.pat) { position: relative; }
+.bcard .mark { font: 700 1.25rem var(--font-mark); opacity: .78; }
+.bcard .amt { margin-left: auto; margin-top: 4px; font: 800 2.6rem var(--font-ui); letter-spacing: -.02em; font-variant-numeric: tabular-nums; text-shadow: 0 2px 6px rgba(60,0,90,.25); }
+.pill { display: flex; align-items: center; gap: 8px; border: 1.5px solid rgba(255,255,255,.85); border-radius: 999px; padding: 5px 12px; font: 500 1.02rem var(--font-ui); margin-top: auto; }
+.pill svg { width: 20px; height: 16px; flex: none; }
+
+/* savings card */
+.scard { background: #fff; border: 2px solid var(--brand-deep); border-radius: 18px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; color: var(--ink); text-align: center; }
+.scard .art { width: 100%; height: 150px; border-radius: 12px; background: linear-gradient(180deg, #c3c1c8, #a9a7af); display: grid; place-items: center; }
+.scard .art svg { width: 120px; height: 120px; }
+.scard .samt { font: 800 1.5rem var(--font-ui); color: var(--title); font-variant-numeric: tabular-nums; margin-top: 2px; }
+.prog { width: 80%; height: 5px; border-radius: 3px; background: #e6e3ec; overflow: hidden; }
+.prog b { display: block; height: 100%; background: var(--brand); border-radius: 3px; }
+.scard .next { color: var(--grey); font-size: 1rem; }
+.scard .pill { color: var(--ink); border-color: #8d8a96; width: 100%; justify-content: flex-start; font-size: 1.05rem; }
+
+.acard { background: #fff; border: 1.5px solid #cdc6dc; border-radius: 16px; padding: 14px; display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; color: var(--ink); }
+.acard svg { width: 30px; height: 36px; color: var(--title); flex: none; }
+.acard strong { display: block; font-size: 1.02rem; }
+.acard small { color: var(--grey); font-size: .85rem; }
+
+/* sheet + buttons */
+.spacer { flex: 1; }
+.sheet { flex: none; background: var(--sheet); border-radius: 18px 18px 0 0; padding: 10px 16px 18px; display: grid; gap: 10px; box-shadow: 0 -4px 16px rgba(60,30,120,.08); }
+.grab { width: 120px; height: 4px; border-radius: 2px; background: #b9b5c2; justify-self: center; margin-bottom: 4px; }
+.btn { border-radius: 12px; padding: 12px; font: 700 1.15rem var(--font-ui); border: 1.5px solid #c8c5cf; background: #f2f1f5; color: var(--ink); }
+.btn.primary { background: var(--brand); color: #fff; border: 2.5px solid var(--brand-deep); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.toast { min-height: 1.2em; text-align: center; font: 600 .85rem var(--font-ui); color: #b0244f; }
+
+/* amount screen */
+.bigamt { background: rgba(255,255,255,.55); border-radius: 12px; padding: 14px; text-align: center; display: flex; align-items: center; justify-content: center; gap: 2px; }
+.bigamt span, .bigamt input { font: 800 2.6rem var(--font-ui); color: var(--title); font-variant-numeric: tabular-nums; }
+.bigamt input { width: 6.2ch; background: transparent; border: 0; text-align: left; -moz-appearance: textfield; }
+.bigamt input::-webkit-outer-spin-button, .bigamt input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.bigamt input:focus { outline: none; border-bottom: 2px solid var(--title); }
+.chips { display: flex; gap: 6px; justify-content: center; }
+.chips button { border: 1.5px solid #c9b8ee; background: rgba(255,255,255,.6); color: var(--title); border-radius: 999px; padding: 4px 10px; font: 700 .8rem var(--font-ui); }
+.accts { background: rgba(255,255,255,.55); border-radius: 12px; padding: 12px 14px; display: grid; gap: 10px; position: relative; }
+.acct { display: grid; grid-template-columns: 40px 1fr; column-gap: 10px; align-items: start; }
+.acct .ic { width: 36px; height: 26px; border-radius: 3px; display: grid; place-items: center; }
+.acct .ic.card { background: linear-gradient(115deg, #7a35e6, #d35ce8); color: #ffb0f0; }
+.acct .ic.save { border: 1.8px solid var(--title); color: var(--title); }
+.acct .ic svg { width: 20px; height: 16px; }
+.acct .ic.card svg { width: 22px; height: 22px; }
+.acct p { font-size: 1.02rem; }
+.acct b { display: block; font-variant-numeric: tabular-nums; }
+.acct small { color: var(--grey); font-size: .95rem; }
+.accts hr { border: 0; border-top: 1.5px solid #cfc8dc; margin: 0 40px 0 0; }
+.swap { position: absolute; right: 12px; top: 50%; margin-top: -24px; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #a9a2b8; background: transparent; color: #8a839a; display: grid; place-items: center; }
+.swap svg { width: 14px; height: 14px; }
+.accts .prog { width: 100%; margin-top: 6px; }
+
+/* lists */
+.row { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,.7); border-radius: 12px; padding: 12px; border: 0; width: 100%; text-align: left; color: var(--ink); }
+.row .who { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; flex: none; }
+.row .meta { flex: 1; min-width: 0; }
+.row .meta strong { display: block; }
+.row .meta small { color: var(--grey); }
+.row .val { font-weight: 800; font-variant-numeric: tabular-nums; }
+.val.in { color: #1d8a54; } .val.out { color: var(--ink); }
+.empty { text-align: center; color: var(--grey); padding: 30px 0; }
+
+.note { max-width: 380px; text-align: center; color: rgba(255,240,225,.6); font-size: .78rem; line-height: 1.45; }
+
+@media (max-width: 420px) {
+  .phone { padding: 46px 8px 52px; border-radius: 40px; }
+  .hud div { font-size: 1.05rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .btn, .go, .tab { transition: filter .15s, background .15s; }
+  .view.on { animation: in .18s ease-out; }
+  @keyframes in { from { opacity: .4; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+  #v-splash.on { animation: none; }
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="logo">Buck<b>me</b></div>
-    <nav aria-label="Principale">
-      <a href="#funzioni">Funzioni</a>
-      <a href="#atm">Sportelli</a>
-      <a href="#faq">Domande</a>
-    </nav>
-  </header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M30 14 H44 V84"/>
+        <path d="M44 56 A24 24 0 1 1 66 84 H52"/>
+        <path d="M60 60 H78"/>
+        <path d="M14 34 H30"/>
+        <path d="M10 58 H28"/>
+        <path d="M16 80 H32"/>
+      </g>
+    </symbol>
+    <symbol id="i-card" viewBox="0 0 24 18">
+      <rect x="1.5" y="1.5" width="21" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M5 7h14M5 11.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-pig" viewBox="0 0 24 18">
+      <path d="M4 9c0-3.3 3.6-5.5 8-5.5 3 0 5.3 1 6.6 2.6L21 5v4l-1.5.7c-.3 1.2-1 2.2-2 3V16h-3v-1.6c-.8.2-1.6.3-2.5.3s-1.7-.1-2.5-.3V16h-3v-3.4C5 11.6 4 10.4 4 9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M1.5 8.5 4 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="16" cy="7.8" r="1" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-atm" viewBox="0 0 30 36">
+      <rect x="2" y="2" width="22" height="30" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+      <rect x="6" y="6" width="5" height="4" fill="currentColor"/>
+      <path d="M14 22 l3 -4 l2 8 l4 -2 l2 4 l-6 6 h-6z" fill="#fff" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-back" viewBox="0 0 20 20"><path d="M13 3 6 10l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 14 14"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 12 12"><rect x="2" y="5" width="8" height="6" rx="1" fill="currentColor"/><path d="M4 5V3.5a2 2 0 0 1 4 0V5" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="i-bill" viewBox="0 0 12 12"><rect x="1" y="3" width="10" height="6" rx="1" fill="currentColor"/></symbol>
+  </defs>
+</svg>
 
-  <main>
-    <div class="hero">
-      <div>
-        <h1>Tieni i soldi al sicuro. <em>Spendili</em> a Leonida.</h1>
-        <p class="lead">Conto, risparmi, trasferimenti tra amici e un mercato di criptovalute, tutto in un'app. I contanti in tasca si perdono. Quelli in banca restano tuoi.</p>
-        <div class="cta">
-          <a class="btn primary" href="#demo-phone">Prova l'app</a>
-          <a class="btn ghost" href="#funzioni">Cosa può fare</a>
-        </div>
-        <p class="disclaimer">Pagina di fantasia ispirata a Buckme, l'app bancaria parodia di GTA VI. Non è affiliata a Rockstar Games o Take-Two. Nessun denaro reale.</p>
-      </div>
-
-      <div class="phone" id="demo-phone">
-        <div class="screen">
-          <div class="top"><span>Ciao, Jason</span><span id="clock">09:41</span></div>
-          <div class="apphead"><span class="appicon" aria-hidden="true">b</span>BuckMe</div>
-          <div class="card">
-            <small>Checking Account</small>
-            <div class="bal" id="bank">$ 12.400</div>
-            <div class="row2"><span>Cash: <b id="cash">$ 850</b></span><span>Crypto: <b id="cryptoTot">$ 0</b></span></div>
-          </div>
-          <div class="savings"><span>Family Savings<br><small style="color:var(--muted)">Jason &amp; Lucia</small></span><b id="fam">$ 3.000</b></div>
-
-          <div class="tabs" role="tablist" aria-label="Sezioni dell'app">
-            <button class="tab" role="tab" id="t-send" aria-selected="true" aria-controls="p-send">Invia</button>
-            <button class="tab" role="tab" id="t-bank" aria-selected="false" aria-controls="p-bank">Banca</button>
-            <button class="tab" role="tab" id="t-coin" aria-selected="false" aria-controls="p-coin">Cripto</button>
-          </div>
-
-          <div class="pane on" id="p-send" role="tabpanel" aria-labelledby="t-send">
-            <div><label for="to">A chi</label>
-              <select id="to"><option>Lucia</option><option>Cal</option><option>Dre'Quan</option><option>Boobie</option></select></div>
-            <div><label for="amt">Importo ($)</label><input id="amt" type="number" min="1" step="1" value="100"></div>
-            <button class="go" id="sendBtn" type="button">Invia soldi</button>
-            <div class="msg" id="sendMsg" role="status"></div>
-            <div class="list" id="history"></div>
-          </div>
-
-          <div class="pane" id="p-bank" role="tabpanel" aria-labelledby="t-bank">
-            <div><label for="mv">Importo ($)</label><input id="mv" type="number" min="1" step="1" value="200"></div>
-            <button class="go" id="depBtn" type="button">Deposita contanti</button>
-            <button class="go" id="witBtn" type="button" style="background:var(--gold);color:#2b1d00">Preleva contanti</button>
-            <div class="msg" id="bankMsg" role="status"></div>
-          </div>
-
-          <div class="pane" id="p-coin" role="tabpanel" aria-labelledby="t-coin">
-            <div id="coins"></div>
-            <div class="msg" id="coinMsg" role="status"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <section id="funzioni">
-      <h2>Una banca pensata per chi vive di corsa</h2>
-      <div class="features">
-        <div class="feat"><span class="tag">CONTO</span><h3>Soldi al sicuro</h3><p>Deposita i contanti prima di una brutta serata. Se ti beccano, il saldo in banca non si tocca.</p></div>
-        <div class="feat"><span class="tag">SCAMBI</span><h3>Paga chi vuoi</h3><p>Manda soldi ai tuoi contatti in un tocco, senza contare banconote in un parcheggio.</p></div>
-        <div class="feat"><span class="tag">CRIPTO</span><h3>Mercato integrato</h3><p>Compra e vendi monete con il saldo del conto. I prezzi cambiano ogni pochi secondi.</p></div>
-        <div class="feat"><span class="tag">SPORTELLI</span><h3>ATM vicini</h3><p>Trova lo sportello più vicino a te, da Vice Beach alle Grassrivers.</p></div>
-      </div>
-    </section>
-
-    <section id="atm">
-      <h2>Sportelli vicino a te</h2>
-      <div class="atm">
-        <div class="atmrow"><span>Ocean Drive, Vice Beach</span><b>120 m</b></div>
-        <div class="atmrow"><span>Downtown Vice City, Torre Buckme</span><b>450 m</b></div>
-        <div class="atmrow"><span>Port Gellhorn, Molo 4</span><b>1,8 km</b></div>
-        <div class="atmrow"><span>Grassrivers, distributore Lazy Gator</span><b>3,2 km</b></div>
-      </div>
-    </section>
-
-    <section id="faq">
-      <h2>Domande rapide</h2>
-      <div class="features">
-        <div class="feat"><h3>Buckme è reale?</h3><p>No. È un'app fittizia di GTA VI, una parodia di Cash App, Venmo e simili. Questa pagina è un omaggio di fantasia.</p></div>
-        <div class="feat"><h3>I soldi nella demo sono veri?</h3><p>No. Il saldo vive solo in questa pagina e si azzera quando la ricarichi.</p></div>
-        <div class="feat"><h3>Cosa si sa dell'app vera?</h3><p>Rockstar non ha pubblicato dettagli completi. Le funzioni qui descritte seguono le indiscrezioni più diffuse.</p></div>
-      </div>
-    </section>
-  </main>
-
-  <footer>Buckme è un nome di fantasia dal mondo di GTA VI. Progetto non ufficiale, senza scopo di lucro.</footer>
+<div class="hud" aria-label="Soldi del giocatore">
+  <div class="h-bank"><span id="hud-bank">$1,100</span><i><svg style="color:#9b6bff"><use href="#logo"/></svg></i></div>
+  <div class="h-cash"><span id="hud-cash">$2,098</span><i><svg><use href="#i-bill"/></svg></i></div>
+  <div class="h-save"><span id="hud-save">$600</span><i><svg><use href="#i-lock"/></svg></i></div>
 </div>
+
+<div class="phone">
+  <div class="screen" id="screen">
+
+    <!-- Splash -->
+    <button class="view on" id="v-splash" type="button" aria-label="Apri Buckme">
+      <svg><use href="#logo"/></svg>
+      <span class="wordmark">buckme</span>
+    </button>
+
+    <!-- Home -->
+    <section class="view" id="v-home" aria-label="Home">
+      <div class="bar">
+        <svg class="mini-logo"><use href="#logo"/></svg>
+        <div class="avatars" aria-label="Jason e Lucia"><span class="av-j">J</span><span class="av-l">L</span></div>
+      </div>
+      <div class="scroll">
+        <button class="bcard" type="button" data-go="checking" aria-label="Apri Checking Account">
+          <svg class="ghost"><use href="#logo"/></svg><span class="pat"></span>
+          <span class="mark">buckme</span>
+          <span class="amt" data-bind="checking">$1,100</span>
+          <span class="pill"><svg><use href="#i-card"/></svg>Checking Account</span>
+        </button>
+
+        <button class="scard" type="button" data-go="amount-save" aria-label="Aggiungi ai Family Savings">
+          <span class="art" id="mascot"></span>
+          <span class="samt" data-bind="savings">$600</span>
+          <span class="prog"><b id="prog-home"></b></span>
+          <span class="next" id="next-goal">$4,400 to next goal</span>
+          <span class="pill"><svg><use href="#i-pig"/></svg>Family Savings</span>
+        </button>
+
+        <button class="acard" type="button" data-go="atm">
+          <svg><use href="#i-atm"/></svg>
+          <span><strong>ATMs</strong><small>Deposit cash or withdraw at any Buckme ATM</small></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Checking Account -->
+    <section class="view" id="v-checking" aria-label="Checking Account">
+      <div class="bar"><button class="back" type="button" aria-label="Indietro"><svg><use href="#i-back"/></svg></button><h1>Checking Account</h1></div>
+      <div class="scroll">
+        <div class="bcard">
+          <svg class="ghost"><use href="#logo"/></svg><span class="pat"></span>
+          <span class="mark">buckme</span>
+          <span class="amt" data-bind="checking">$1,100</span>
+          <span class="pill"><svg><use href="#i-card"/></svg>Limit $15K</span>
+        </div>
+      </div>
+      <div class="sheet">
+        <span class="grab"></span>
+        <button class="btn primary" type="button" data-go="contacts">Pay Someone</button>
+        <button class="btn" type="button" data-go="amount-save">Buck Yourself</button>
+        <button class="btn" type="button" data-go="tx">View Transactions</button>
+      </div>
+    </section>
+
+    <!-- Amount -->
+    <section class="view" id="v-amount" aria-label="Amount">
+      <div class="bar"><button class="back" type="button" aria-label="Indietro"><svg><use href="#i-back"/></svg></button><h1>Amount</h1></div>
+      <div class="scroll">
+        <label class="bigamt" for="amt"><span>$</span><input id="amt" type="number" inputmode="numeric" min="1" step="1" value="100" aria-label="Importo in dollari"></label>
+        <div class="chips"><button type="button" data-add="10">+10</button><button type="button" data-add="100">+100</button><button type="button" data-add="1000">+1,000</button><button type="button" data-add="max">Max</button></div>
+        <div class="accts" id="accts"></div>
+        <p class="toast" id="amt-msg" role="status"></p>
+      </div>
+      <div class="sheet">
+        <span class="grab"></span>
+        <button class="btn primary" type="button" id="confirm">Buck Yourself</button>
+        <button class="btn" type="button" data-back>Cancel</button>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section class="view" id="v-contacts" aria-label="Pay Someone">
+      <div class="bar"><button class="back" type="button" aria-label="Indietro"><svg><use href="#i-back"/></svg></button><h1>Pay Someone</h1></div>
+      <div class="scroll" id="contacts"></div>
+    </section>
+
+    <!-- Transactions -->
+    <section class="view" id="v-tx" aria-label="Transactions">
+      <div class="bar"><button class="back" type="button" aria-label="Indietro"><svg><use href="#i-back"/></svg></button><h1>Transactions</h1></div>
+      <div class="scroll" id="txlist"></div>
+    </section>
+
+    <!-- ATM -->
+    <section class="view" id="v-atm" aria-label="ATM">
+      <div class="bar"><button class="back" type="button" aria-label="Indietro"><svg><use href="#i-back"/></svg></button><h1>ATM</h1></div>
+      <div class="scroll">
+        <div class="bcard">
+          <svg class="ghost"><use href="#logo"/></svg><span class="pat"></span>
+          <span class="mark">buckme</span>
+          <span class="amt" data-bind="cash">$2,098</span>
+          <span class="pill"><svg><use href="#i-card"/></svg>Cash on hand</span>
+        </div>
+        <div class="row"><span class="who" style="background:var(--brand)">1</span><span class="meta"><strong>Ocean Drive, Vice Beach</strong><small>0.1 mi</small></span></div>
+        <div class="row"><span class="who" style="background:var(--brand)">2</span><span class="meta"><strong>Buckme Tower, Downtown</strong><small>0.3 mi</small></span></div>
+        <div class="row"><span class="who" style="background:var(--brand)">3</span><span class="meta"><strong>Port Gellhorn, Pier 4</strong><small>1.1 mi</small></span></div>
+        <p class="toast" id="atm-msg" role="status"></p>
+      </div>
+      <div class="sheet">
+        <span class="grab"></span>
+        <button class="btn primary" type="button" id="dep">Deposit All Cash</button>
+        <button class="btn" type="button" id="wit">Withdraw $500</button>
+      </div>
+    </section>
+
+  </div>
+  <button class="home-btn" type="button" aria-label="Torna alla home dell'app" id="homebtn"></button>
+</div>
+
+<p class="note">Replica amatoriale dell'app Buckme di GTA VI, a scopo di gioco. Non affiliata a Rockstar Games o Take-Two. Nessun denaro reale: i saldi si azzerano quando ricarichi la pagina.</p>
 
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var state = { bank: 12400, cash: 850, hist: [] };
-  var coins = [
-    { n: "Vice Coin", p: 42.5, q: 0 },
-    { n: "Gator Token", p: 3.2, q: 0 },
-    { n: "Neon Cash", p: 118, q: 0 }
+  var S = { checking: 1100, savings: 600, cash: 2098, goal: 5000, tx: [
+    { t: "Payment from Cal", s: "Yesterday", v: 250 },
+    { t: "Gas — Lazy Gator", s: "Mon", v: -42 },
+    { t: "Buck Yourself → Family Savings", s: "Sun", v: -100 }
+  ] };
+  var contacts = [
+    { n: "Lucia", c: "#c2467e" }, { n: "Cal", c: "#4f7bd8" }, { n: "Boobie", c: "#d38a2e" },
+    { n: "Dre'Quan", c: "#2f9e7a" }, { n: "Brian", c: "#7c6a52" }
   ];
-  var fmt = function (v) { return "$ " + Math.round(v).toLocaleString("it-IT"); };
+  var fmt = function (v) { return "$" + Math.round(v).toLocaleString("en-US"); };
+  var stack = ["splash"], mode = { kind: "save", dir: "in", to: null };
+
+  function mascot(level) {
+    // level: 0 empty (sad), 1 some, 2 goal reached
+    var eyes = level === 0
+      ? '<path d="M60 50q6 4 12 0M78 50q6 4 12 0" stroke="#3a3540" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M68 52v8" stroke="#8fd0ff" stroke-width="3" stroke-linecap="round"/>'
+      : level === 1
+      ? '<path d="M60 50h12M78 50h12" stroke="#3a3540" stroke-width="3.4" stroke-linecap="round"/>'
+      : '<circle cx="66" cy="50" r="4" fill="#3a3540"/><circle cx="84" cy="50" r="4" fill="#3a3540"/>';
+    var mouth = level === 2 ? '<path d="M66 66q10 9 20 0" stroke="#3a3540" stroke-width="3" fill="none" stroke-linecap="round"/>'
+      : level === 1 ? '<path d="M70 68h12" stroke="#3a3540" stroke-width="3" stroke-linecap="round"/>'
+      : '<path d="M68 72q8 -7 16 0" stroke="#3a3540" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="71" y="66" width="6" height="5" rx="1" fill="#c43a6a"/>';
+    return '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<ellipse cx="62" cy="108" rx="34" ry="5" fill="#8f8c96" opacity=".6"/>' +
+      '<circle cx="60" cy="60" r="42" fill="#7a3fe0"/>' +
+      '<circle cx="66" cy="60" r="40" fill="#eeedf2" stroke="#cbc8d3" stroke-width="2"/>' +
+      '<path d="M44 22v62" stroke="#7a3fe0" stroke-width="12" stroke-linecap="round"/>' +
+      '<path d="M48 36l8 4M48 44l8-2M50 40l6 0" stroke="#6b6775" stroke-width="2" stroke-linecap="round"/>' +
+      '<circle cx="50" cy="16" r="2.4" fill="#2a2730"/><circle cx="78" cy="22" r="2.4" fill="#2a2730"/>' +
+      eyes + mouth + '</svg>';
+  }
 
   function render() {
-    $("bank").textContent = fmt(state.bank);
-    $("cash").textContent = fmt(state.cash);
-    var tot = coins.reduce(function (s, c) { return s + c.p * c.q; }, 0);
-    $("cryptoTot").textContent = fmt(tot);
-    $("history").innerHTML = state.hist.map(function (h) {
-      return '<div class="item"><span>' + h.t + '</span><span class="' + (h.v < 0 ? "neg" : "pos") + '">' + (h.v < 0 ? "-" : "+") + fmt(Math.abs(h.v)) + '</span></div>';
-    }).join("") || '<div class="item"><span>Nessun movimento</span><span>-</span></div>';
-    $("coins").innerHTML = coins.map(function (c, i) {
-      return '<div class="coin"><span>' + c.n + '<br><small style="color:var(--muted)">Possiedi ' + c.q + '</small></span><span>' + fmt(c.p).replace("$ ", "$ ") + '</span><span><button data-b="' + i + '" type="button">Compra</button> <button data-s="' + i + '" type="button" style="background:var(--pink);color:#2a0a1a">Vendi</button></span></div>';
-    }).join("");
+    document.querySelectorAll("[data-bind]").forEach(function (el) { el.textContent = fmt(S[el.getAttribute("data-bind")]); });
+    $("hud-bank").textContent = fmt(S.checking);
+    $("hud-cash").textContent = fmt(S.cash);
+    $("hud-save").textContent = fmt(S.savings);
+    var pct = Math.min(100, S.savings / S.goal * 100);
+    $("prog-home").style.width = pct + "%";
+    var left = S.goal - S.savings;
+    $("next-goal").textContent = left > 0 ? fmt(left) + " to next goal" : "Goal reached!";
+    $("mascot").innerHTML = mascot(S.savings <= 0 ? 0 : left > 0 ? 1 : 2);
+    $("txlist").innerHTML = S.tx.length ? S.tx.map(function (x) {
+      return '<div class="row"><span class="meta"><strong>' + x.t + '</strong><small>' + x.s + '</small></span><span class="val ' + (x.v > 0 ? "in" : "out") + '">' + (x.v > 0 ? "+" : "−") + fmt(Math.abs(x.v)) + '</span></div>';
+    }).join("") : '<p class="empty">No transactions yet</p>';
+    if (current() === "amount") renderAmount();
   }
-  function add(t, v) { state.hist.unshift({ t: t, v: v }); state.hist = state.hist.slice(0, 20); }
 
-  $("sendBtn").addEventListener("click", function () {
-    var a = Math.floor(Number($("amt").value));
-    if (!(a > 0)) { $("sendMsg").textContent = "Inserisci un importo maggiore di zero."; return; }
-    if (a > state.bank) { $("sendMsg").textContent = "Saldo insufficiente. Deposita altri contanti."; return; }
-    state.bank -= a; add("Per " + $("to").value, -a);
-    $("sendMsg").textContent = "Inviati " + fmt(a) + " a " + $("to").value + ".";
-    render();
-  });
-  $("depBtn").addEventListener("click", function () {
-    var a = Math.floor(Number($("mv").value));
-    if (!(a > 0)) { $("bankMsg").textContent = "Inserisci un importo valido."; return; }
-    if (a > state.cash) { $("bankMsg").textContent = "Non hai abbastanza contanti."; return; }
-    state.cash -= a; state.bank += a; add("Deposito", a);
-    $("bankMsg").textContent = "Depositati " + fmt(a) + "."; render();
-  });
-  $("witBtn").addEventListener("click", function () {
-    var a = Math.floor(Number($("mv").value));
-    if (!(a > 0)) { $("bankMsg").textContent = "Inserisci un importo valido."; return; }
-    if (a > state.bank) { $("bankMsg").textContent = "Saldo insufficiente."; return; }
-    state.bank -= a; state.cash += a; add("Prelievo", -a);
-    $("bankMsg").textContent = "Prelevati " + fmt(a) + "."; render();
-  });
-  $("coins").addEventListener("click", function (e) {
-    var b = e.target.getAttribute("data-b"), s = e.target.getAttribute("data-s");
-    if (b !== null) {
-      var c = coins[b];
-      if (state.bank < c.p) { $("coinMsg").textContent = "Saldo insufficiente per comprare " + c.n + "."; return; }
-      state.bank -= c.p; c.q += 1; add("Acquisto " + c.n, -c.p); $("coinMsg").textContent = "Comprato 1 " + c.n + ".";
-    } else if (s !== null) {
-      var d = coins[s];
-      if (d.q < 1) { $("coinMsg").textContent = "Non possiedi " + d.n + "."; return; }
-      state.bank += d.p; d.q -= 1; add("Vendita " + d.n, d.p); $("coinMsg").textContent = "Venduto 1 " + d.n + ".";
-    } else { return; }
-    render();
+  function amount() { var a = Math.floor(Number($("amt").value)); return a > 0 ? a : 0; }
+
+  function renderAmount() {
+    var a = amount(), html, ok = true, msg = "";
+    if (mode.kind === "save") {
+      var fromC = mode.dir === "in";
+      var c = S.checking + (fromC ? -a : a), s = S.savings + (fromC ? a : -a);
+      if (c < 0 || s < 0) { ok = false; msg = "Not enough money in " + (fromC ? "Checking Account" : "Family Savings") + "."; }
+      var pct = Math.max(0, Math.min(100, s / S.goal * 100));
+      var rowC = '<div class="acct"><span class="ic card"><svg><use href="#logo"/></svg></span><p>Checking Account<b>' + fmt(Math.max(0, c)) + '</b></p></div>';
+      var rowS = '<div class="acct"><span class="ic save"><svg><use href="#i-pig"/></svg></span><p>Family Savings<b>' + fmt(Math.max(0, s)) + '</b><small>Goal ' + (S.goal / 1000) + 'K</small><span class="prog" style="display:block"><b style="width:' + pct + '%"></b></span></p></div>';
+      html = (fromC ? rowC + '<hr>' + rowS : rowS + '<hr>' + rowC) +
+        '<button class="swap" type="button" id="swap" aria-label="Inverti direzione"><svg><use href="#i-down"/></svg></button>';
+      $("confirm").textContent = "Buck Yourself";
+    } else {
+      var after = S.checking - a;
+      if (after < 0) { ok = false; msg = "Not enough money in Checking Account."; }
+      if (a > 15000) { ok = false; msg = "Over your $15K limit."; }
+      var ct = mode.to;
+      html = '<div class="acct"><span class="ic card"><svg><use href="#logo"/></svg></span><p>Checking Account<b>' + fmt(Math.max(0, after)) + '</b></p></div><hr>' +
+        '<div class="acct"><span class="ic" style="background:' + ct.c + ';color:#fff;border-radius:50%;width:30px;height:30px;font-weight:800">' + ct.n[0] + '</span><p>To ' + ct.n + '<b>+' + fmt(a) + '</b></p></div>';
+      $("confirm").textContent = "Pay " + ct.n;
+    }
+    if (a === 0) { ok = false; msg = "Enter an amount."; }
+    $("accts").innerHTML = html;
+    $("amt-msg").textContent = msg;
+    $("confirm").disabled = !ok;
+    var sw = $("swap"); if (sw) sw.onclick = function () { mode.dir = mode.dir === "in" ? "out" : "in"; renderAmount(); };
+  }
+
+  function current() { return stack[stack.length - 1]; }
+  function show(name) {
+    document.querySelectorAll(".view").forEach(function (v) { v.classList.toggle("on", v.id === "v-" + name); });
+    if (name === "amount") renderAmount();
+  }
+  function go(name) {
+    if (name === "amount-save") { mode = { kind: "save", dir: "in" }; name = "amount"; $("amt").value = 100; }
+    stack.push(name); show(name);
+  }
+  function back() { if (stack.length > 2) { stack.pop(); show(current()); } }
+  function home() { stack = ["splash", "home"]; show("home"); }
+
+  $("v-splash").addEventListener("click", function () { stack = ["splash", "home"]; show("home"); });
+  setTimeout(function () { if (current() === "splash") { stack = ["splash", "home"]; show("home"); } }, 1600);
+  $("homebtn").addEventListener("click", home);
+  document.addEventListener("click", function (e) {
+    var g = e.target.closest("[data-go]"); if (g) { go(g.getAttribute("data-go")); return; }
+    if (e.target.closest(".back") || e.target.closest("[data-back]")) back();
   });
 
-  var tabs = document.querySelectorAll(".tab");
-  tabs.forEach(function (t) {
-    t.addEventListener("click", function () {
-      tabs.forEach(function (x) {
-        var on = x === t;
-        x.setAttribute("aria-selected", on);
-        $(x.getAttribute("aria-controls")).classList.toggle("on", on);
-      });
-    });
+  $("contacts").innerHTML = contacts.map(function (c, i) {
+    return '<button class="row" type="button" data-pay="' + i + '"><span class="who" style="background:' + c.c + '">' + c.n[0] + '</span><span class="meta"><strong>' + c.n + '</strong><small>@' + c.n.toLowerCase().replace("'", "") + '</small></span></button>';
+  }).join("");
+  $("contacts").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pay]"); if (!b) return;
+    mode = { kind: "pay", to: contacts[+b.getAttribute("data-pay")] }; $("amt").value = 100;
+    stack.push("amount"); show("amount");
   });
 
-  setInterval(function () {
-    coins.forEach(function (c) { c.p = Math.max(1, c.p * (1 + (Math.random() - 0.5) * 0.04)); });
-    render();
-  }, 4000);
+  $("amt").addEventListener("input", renderAmount);
+  document.querySelector(".chips").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-add]"); if (!b) return;
+    var k = b.getAttribute("data-add");
+    if (k === "max") {
+      $("amt").value = mode.kind === "save" ? (mode.dir === "in" ? S.checking : S.savings) : Math.min(S.checking, 15000);
+    } else { $("amt").value = amount() + Number(k); }
+    renderAmount();
+  });
+
+  $("confirm").addEventListener("click", function () {
+    var a = amount(); if (!a) return;
+    if (mode.kind === "save") {
+      if (mode.dir === "in") { S.checking -= a; S.savings += a; S.tx.unshift({ t: "Buck Yourself → Family Savings", s: "Just now", v: -a }); }
+      else { S.savings -= a; S.checking += a; S.tx.unshift({ t: "Family Savings → Checking", s: "Just now", v: a }); }
+    } else {
+      S.checking -= a; S.tx.unshift({ t: "Paid " + mode.to.n, s: "Just now", v: -a });
+    }
+    home(); render();
+  });
+
+  $("dep").addEventListener("click", function () {
+    if (S.cash <= 0) { $("atm-msg").textContent = "No cash on hand to deposit."; return; }
+    S.tx.unshift({ t: "ATM deposit", s: "Just now", v: S.cash }); S.checking += S.cash; S.cash = 0;
+    $("atm-msg").textContent = "Cash deposited."; render();
+  });
+  $("wit").addEventListener("click", function () {
+    if (S.checking < 500) { $("atm-msg").textContent = "Not enough money in Checking Account."; return; }
+    S.checking -= 500; S.cash += 500; S.tx.unshift({ t: "ATM withdrawal", s: "Just now", v: -500 });
+    $("atm-msg").textContent = "Withdrew $500."; render();
+  });
+
   render();
 })();
 </script>
