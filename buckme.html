@@ -2,13 +2,17 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#f6f5f9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="buckme">
 <title>Buckme</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Quicksand:wght@600;700&family=Rubik:wght@700;800&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: a faithful replica of the in-game Buckme phone app, held up against a dim Vice City room, with the game HUD money readout top-right. Single fixed theme, like the game. */
+/* Layout idea: the Buckme app itself, full screen like a native mobile app; on wide screens it sits centered at phone width. Single fixed theme, like the game. */
 :root {
   --brand: #5a3be0;          /* splash + primary button */
   --brand-deep: #2c1784;     /* primary button rim, card borders */
@@ -23,34 +27,17 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
+button, .bar, .pill, .wordmark { -webkit-user-select: none; user-select: none; }
 html, body { height: 100%; }
 body {
-  font-family: var(--font-ui); color: var(--ink);
-  background:
-    radial-gradient(60% 70% at 15% 30%, rgba(196,140,80,.45), transparent 70%),
-    radial-gradient(50% 60% at 90% 80%, rgba(120,70,40,.35), transparent 70%),
-    linear-gradient(160deg, #3a2a1e, #120d0a 70%);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 18px; padding: 24px 16px; min-height: 100%;
+  font-family: var(--font-ui); color: var(--ink); background: #d9cdee;
+  -webkit-tap-highlight-color: transparent; overscroll-behavior: none; -webkit-font-smoothing: antialiased;
 }
 button { font: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid #ffb648; outline-offset: 2px; }
 
-/* HUD */
-.hud { position: fixed; top: 14px; right: 18px; display: grid; gap: 4px; justify-items: end; z-index: 5; }
-.hud div { display: flex; align-items: center; gap: 6px; font: 800 1.35rem var(--font-hud); color: #fff; letter-spacing: -.01em;
-  text-shadow: 0 0 2px #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000; font-variant-numeric: tabular-nums; }
-.hud i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; border: 2px solid currentColor; background: #111; }
-.hud .h-bank i { color: #9b6bff; } .hud .h-cash i { color: #5ce08a; } .hud .h-save i { color: #3fd8d0; }
-.hud svg { width: 12px; height: 12px; }
-
-/* phone */
-.phone { width: 380px; max-width: 100%; background: linear-gradient(145deg, #f1eee8, #cfcac2); border-radius: 52px; padding: 58px 12px 64px; position: relative;
-  box-shadow: 0 40px 90px rgba(0,0,0,.65), inset 0 0 0 2px rgba(255,255,255,.6), inset 0 -3px 6px rgba(0,0,0,.15); }
-.phone::before { content: ""; position: absolute; top: 26px; left: 50%; width: 64px; height: 7px; margin-left: -40px; border-radius: 4px; background: #2b2a2a; }
-.phone::after { content: ""; position: absolute; top: 24px; left: 50%; margin-left: 34px; width: 11px; height: 11px; border-radius: 50%; background: #1b1d2a; box-shadow: inset 0 0 0 3px #2f3550; }
-.home-btn { position: absolute; bottom: 22px; left: 50%; width: 34px; height: 16px; margin-left: -17px; border-radius: 10px; background: #2a2828; border: 0; }
-.screen { position: relative; height: 680px; max-height: calc(100vh - 220px); min-height: 560px; overflow: hidden; border-radius: 4px; background: var(--lav); }
+.screen { position: relative; height: 100%; max-width: 480px; margin: 0 auto; overflow: hidden; background: var(--lav); }
+@media (min-width: 520px) { .screen { box-shadow: 0 0 0 1px rgba(60,30,120,.08), 0 20px 60px rgba(60,30,120,.18); } }
 .view { position: absolute; inset: 0; display: none; flex-direction: column; background-color: var(--lav);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Ctext x='8' y='30' font-family='Arial' font-weight='700' font-size='26' fill='%23a27fdd' fill-opacity='.13' transform='rotate(-14 22 22)'%3Eb%3C/text%3E%3C/svg%3E"); }
 .view.on { display: flex; }
@@ -61,10 +48,11 @@ button { font: inherit; cursor: pointer; }
 .wordmark { font: 700 3rem var(--font-mark); letter-spacing: -.01em; }
 
 /* header */
-.bar { height: 58px; flex: none; background: var(--sheet); display: flex; align-items: center; padding: 0 14px; border-bottom: 1px solid #ddd6ea; position: relative; }
-.bar h1 { position: absolute; left: 0; right: 0; text-align: center; font: 700 1.15rem var(--font-ui); color: var(--title); pointer-events: none; }
+.bar { height: calc(58px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top) !important; flex: none; background: var(--sheet); display: flex; align-items: center; padding: 0 14px; border-bottom: 1px solid #ddd6ea; position: relative; }
+.bar h1 { top: env(safe-area-inset-top); bottom: 0; display: grid; place-items: center; position: absolute; left: 0; right: 0; text-align: center; font: 700 1.15rem var(--font-ui); color: var(--title); pointer-events: none; }
 .back { background: none; border: 0; color: var(--title); width: 34px; height: 34px; display: grid; place-items: center; position: relative; z-index: 1; }
 .back svg { width: 20px; height: 20px; }
+.homelink { background: none; border: 0; padding: 0; display: grid; }
 .mini-logo { width: 30px; height: 30px; color: var(--title); }
 .avatars { margin-left: auto; display: flex; }
 .avatars span { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; display: grid; place-items: center; font: 700 .75rem var(--font-ui); color: #fff; }
@@ -103,7 +91,7 @@ button { font: inherit; cursor: pointer; }
 
 /* sheet + buttons */
 .spacer { flex: 1; }
-.sheet { flex: none; background: var(--sheet); border-radius: 18px 18px 0 0; padding: 10px 16px 18px; display: grid; gap: 10px; box-shadow: 0 -4px 16px rgba(60,30,120,.08); }
+.sheet { flex: none; background: var(--sheet); border-radius: 18px 18px 0 0; padding: 10px 16px calc(18px + env(safe-area-inset-bottom)); display: grid; gap: 10px; box-shadow: 0 -4px 16px rgba(60,30,120,.08); }
 .grab { width: 120px; height: 4px; border-radius: 2px; background: #b9b5c2; justify-self: center; margin-bottom: 4px; }
 .btn { border-radius: 12px; padding: 12px; font: 700 1.15rem var(--font-ui); border: 1.5px solid #c8c5cf; background: #f2f1f5; color: var(--ink); }
 .btn.primary { background: var(--brand); color: #fff; border: 2.5px solid var(--brand-deep); }
@@ -117,8 +105,6 @@ button { font: inherit; cursor: pointer; }
 .bigamt input { width: 6.2ch; background: transparent; border: 0; text-align: left; -moz-appearance: textfield; }
 .bigamt input::-webkit-outer-spin-button, .bigamt input::-webkit-inner-spin-button { -webkit-appearance: none; }
 .bigamt input:focus { outline: none; border-bottom: 2px solid var(--title); }
-.chips { display: flex; gap: 6px; justify-content: center; }
-.chips button { border: 1.5px solid #c9b8ee; background: rgba(255,255,255,.6); color: var(--title); border-radius: 999px; padding: 4px 10px; font: 700 .8rem var(--font-ui); }
 .accts { background: rgba(255,255,255,.55); border-radius: 12px; padding: 12px 14px; display: grid; gap: 10px; position: relative; }
 .acct { display: grid; grid-template-columns: 40px 1fr; column-gap: 10px; align-items: start; }
 .acct .ic { width: 36px; height: 26px; border-radius: 3px; display: grid; place-items: center; }
@@ -144,12 +130,7 @@ button { font: inherit; cursor: pointer; }
 .val.in { color: #1d8a54; } .val.out { color: var(--ink); }
 .empty { text-align: center; color: var(--grey); padding: 30px 0; }
 
-.note { max-width: 380px; text-align: center; color: rgba(255,240,225,.6); font-size: .78rem; line-height: 1.45; }
-
-@media (max-width: 420px) {
-  .phone { padding: 46px 8px 52px; border-radius: 40px; }
-  .hud div { font-size: 1.05rem; }
-}
+.note { text-align: center; color: var(--grey); font-size: .72rem; line-height: 1.4; padding: 4px 8px 0; }
 @media (prefers-reduced-motion: no-preference) {
   .view.on { animation: in .18s ease-out; }
   @keyframes in { from { opacity: .4; transform: translateX(10px); } to { opacity: 1; transform: none; } }
@@ -191,13 +172,6 @@ button { font: inherit; cursor: pointer; }
   </defs>
 </svg>
 
-<div class="hud" aria-label="Soldi del giocatore">
-  <div class="h-bank"><span id="hud-bank">$1,100</span><i><svg style="color:#9b6bff"><use href="#logo"/></svg></i></div>
-  <div class="h-cash"><span id="hud-cash">$2,098</span><i><svg><use href="#i-bill"/></svg></i></div>
-  <div class="h-save"><span id="hud-save">$600</span><i><svg><use href="#i-lock"/></svg></i></div>
-</div>
-
-<div class="phone">
   <div class="screen" id="screen">
 
     <!-- Splash -->
@@ -209,7 +183,7 @@ button { font: inherit; cursor: pointer; }
     <!-- Home -->
     <section class="view" id="v-home" aria-label="Home">
       <div class="bar">
-        <svg class="mini-logo"><use href="#logo"/></svg>
+        <button class="homelink" type="button" id="homebtn" aria-label="Home"><svg class="mini-logo"><use href="#logo"/></svg></button>
         <div class="avatars" aria-label="Jason e Lucia"><span class="av-j">J</span><span class="av-l">L</span></div>
       </div>
       <div class="scroll">
@@ -232,6 +206,7 @@ button { font: inherit; cursor: pointer; }
           <svg><use href="#i-atm"/></svg>
           <span><strong>ATMs</strong><small>Deposit cash or withdraw at any Buckme ATM</small></span>
         </button>
+        <p class="note">Replica amatoriale dell'app Buckme di GTA VI. Non affiliata a Rockstar Games. Nessun denaro reale.</p>
       </div>
     </section>
 
@@ -259,7 +234,6 @@ button { font: inherit; cursor: pointer; }
       <div class="bar"><button class="back" type="button" aria-label="Indietro"><svg><use href="#i-back"/></svg></button><h1>Amount</h1></div>
       <div class="scroll">
         <label class="bigamt" for="amt"><span>$</span><input id="amt" type="number" inputmode="numeric" min="1" step="1" value="100" aria-label="Importo in dollari"></label>
-        <div class="chips"><button type="button" data-add="10">+10</button><button type="button" data-add="100">+100</button><button type="button" data-add="1000">+1,000</button><button type="button" data-add="max">Max</button></div>
         <div class="accts" id="accts"></div>
         <p class="toast" id="amt-msg" role="status"></p>
       </div>
@@ -305,10 +279,6 @@ button { font: inherit; cursor: pointer; }
     </section>
 
   </div>
-  <button class="home-btn" type="button" aria-label="Torna alla home dell'app" id="homebtn"></button>
-</div>
-
-<p class="note">Replica amatoriale dell'app Buckme di GTA VI, a scopo di gioco. Non affiliata a Rockstar Games o Take-Two. Nessun denaro reale: i saldi si azzerano quando ricarichi la pagina.</p>
 
 <script>
 (function () {
@@ -347,9 +317,6 @@ button { font: inherit; cursor: pointer; }
 
   function render() {
     document.querySelectorAll("[data-bind]").forEach(function (el) { el.textContent = fmt(S[el.getAttribute("data-bind")]); });
-    $("hud-bank").textContent = fmt(S.checking);
-    $("hud-cash").textContent = fmt(S.cash);
-    $("hud-save").textContent = fmt(S.savings);
     var pct = Math.min(100, S.savings / S.goal * 100);
     $("prog-home").style.width = pct + "%";
     var left = S.goal - S.savings;
@@ -421,14 +388,6 @@ button { font: inherit; cursor: pointer; }
   });
 
   $("amt").addEventListener("input", renderAmount);
-  document.querySelector(".chips").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-add]"); if (!b) return;
-    var k = b.getAttribute("data-add");
-    if (k === "max") {
-      $("amt").value = mode.kind === "save" ? (mode.dir === "in" ? S.checking : S.savings) : Math.min(S.checking, 15000);
-    } else { $("amt").value = amount() + Number(k); }
-    renderAmount();
-  });
 
   $("confirm").addEventListener("click", function () {
     var a = amount(); if (!a) return;
