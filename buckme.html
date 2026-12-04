@@ -224,7 +224,7 @@ button { font: inherit; cursor: pointer; }
       <div class="sheet">
         <span class="grab"></span>
         <button class="btn primary" type="button" data-go="contacts">Paga qualcuno</button>
-        <button class="btn" type="button" data-go="amount-save">Paga te stesso</button>
+        <button class="btn" type="button" data-go="amount-save">Buck Yourself</button>
         <button class="btn" type="button" data-go="tx">Vedi transazioni</button>
       </div>
     </section>
@@ -239,7 +239,7 @@ button { font: inherit; cursor: pointer; }
       </div>
       <div class="sheet">
         <span class="grab"></span>
-        <button class="btn primary" type="button" id="confirm">Paga te stesso</button>
+        <button class="btn primary" type="button" id="confirm">Buck Yourself</button>
         <button class="btn" type="button" data-back>Annulla</button>
       </div>
     </section>
@@ -286,7 +286,7 @@ button { font: inherit; cursor: pointer; }
   var S = { checking: 1100, savings: 600, cash: 2098, goal: 5000, tx: [
     { t: "Pagamento da Cal", s: "Ieri", v: 250 },
     { t: "Benzina — Lazy Gator", s: "Lun", v: -42 },
-    { t: "Paga te stesso → Risparmi di famiglia", s: "Dom", v: -100 }
+    { t: "Buck Yourself → Risparmi di famiglia", s: "Dom", v: -100 }
   ] };
   var contacts = [
     { n: "Lucia", c: "#c2467e" }, { n: "Cal", c: "#4f7bd8" }, { n: "Boobie", c: "#d38a2e" },
@@ -341,7 +341,7 @@ button { font: inherit; cursor: pointer; }
       var rowS = '<div class="acct"><span class="ic save"><svg><use href="#i-pig"/></svg></span><p>Risparmi di famiglia<b>' + fmt(Math.max(0, s)) + '</b><small>Obiettivo $' + (S.goal / 1000) + 'K</small><span class="prog" style="display:block"><b style="width:' + pct + '%"></b></span></p></div>';
       html = (fromC ? rowC + '<hr>' + rowS : rowS + '<hr>' + rowC) +
         '<button class="swap" type="button" id="swap" aria-label="Inverti direzione"><svg><use href="#i-down"/></svg></button>';
-      $("confirm").textContent = "Paga te stesso";
+      $("confirm").textContent = "Buck Yourself";
     } else {
       var after = S.checking - a;
       if (after < 0) { ok = false; msg = "Saldo insufficiente nel Conto corrente."; }
@@ -392,7 +392,7 @@ button { font: inherit; cursor: pointer; }
   $("confirm").addEventListener("click", function () {
     var a = amount(); if (!a) return;
     if (mode.kind === "save") {
-      if (mode.dir === "in") { S.checking -= a; S.savings += a; S.tx.unshift({ t: "Paga te stesso → Risparmi di famiglia", s: "Adesso", v: -a }); }
+      if (mode.dir === "in") { S.checking -= a; S.savings += a; S.tx.unshift({ t: "Buck Yourself → Risparmi di famiglia", s: "Adesso", v: -a }); }
       else { S.savings -= a; S.checking += a; S.tx.unshift({ t: "Risparmi di famiglia → Conto corrente", s: "Adesso", v: a }); }
     } else {
       S.checking -= a; S.tx.unshift({ t: "Pagato a " + mode.to.n, s: "Adesso", v: -a });
