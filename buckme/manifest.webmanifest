@@ -1,7 +1,7 @@
 {
   "name": "Buckme",
   "short_name": "buckme",
-  "lang": "it",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

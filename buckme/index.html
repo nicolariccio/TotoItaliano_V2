@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
@@ -179,7 +179,7 @@ button { font: inherit; cursor: pointer; }
   <div class="screen" id="screen">
 
     <!-- Splash -->
-    <button class="view on" id="v-splash" type="button" aria-label="Apri Buckme">
+    <button class="view on" id="v-splash" type="button" aria-label="Open Buckme">
       <svg><use href="#logo"/></svg>
       <span class="wordmark">buckme</span>
     </button>
@@ -188,97 +188,97 @@ button { font: inherit; cursor: pointer; }
     <section class="view" id="v-home" aria-label="Home">
       <div class="bar">
         <button class="homelink" type="button" id="homebtn" aria-label="Home"><svg class="mini-logo"><use href="#logo"/></svg></button>
-        <div class="avatars" aria-label="Jason e Lucia"><span class="av-j">J</span><span class="av-l">L</span></div>
+        <div class="avatars" aria-label="Jason and Lucia"><span class="av-j">J</span><span class="av-l">L</span></div>
       </div>
       <div class="scroll">
-        <button class="bcard" type="button" data-go="checking" aria-label="Apri Conto corrente">
+        <button class="bcard" type="button" data-go="checking" aria-label="Open Checking Account">
           <svg class="ghost"><use href="#logo"/></svg><span class="pat"></span>
           <span class="mark">buckme</span>
           <span class="amt" data-bind="checking">$1,100</span>
-          <span class="pill"><svg><use href="#i-card"/></svg>Conto corrente</span>
+          <span class="pill"><svg><use href="#i-card"/></svg>Checking Account</span>
         </button>
 
-        <button class="scard" type="button" data-go="amount-save" aria-label="Aggiungi ai Risparmi di famiglia">
+        <button class="scard" type="button" data-go="amount-save" aria-label="Add to Family Savings">
           <span class="art" id="mascot"></span>
           <span class="samt" data-bind="savings">$600</span>
           <span class="prog"><b id="prog-home"></b></span>
-          <span class="next" id="next-goal">$4.400 al prossimo obiettivo</span>
-          <span class="pill"><svg><use href="#i-pig"/></svg>Risparmi di famiglia</span>
+          <span class="next" id="next-goal">$4,400 to next goal</span>
+          <span class="pill"><svg><use href="#i-pig"/></svg>Family Savings</span>
         </button>
 
         <button class="acard" type="button" data-go="atm">
           <svg><use href="#i-atm"/></svg>
-          <span><strong>Sportelli ATM</strong><small>Deposita o preleva contanti a qualsiasi ATM Buckme</small></span>
+          <span><strong>ATMs</strong><small>Deposit cash or withdraw at any Buckme ATM</small></span>
         </button>
-        <p class="note">Replica amatoriale dell'app Buckme di GTA VI. Non affiliata a Rockstar Games. Nessun denaro reale.</p>
+        <p class="note">Fan-made replica of the Buckme app from GTA VI. Not affiliated with Rockstar Games. No real money.</p>
       </div>
     </section>
 
-    <!-- Conto corrente -->
-    <section class="view" id="v-checking" aria-label="Conto corrente">
-      <div class="bar"><button class="back" type="button" aria-label="Indietro"><svg><use href="#i-back"/></svg></button><h1>Conto corrente</h1></div>
+    <!-- Checking Account -->
+    <section class="view" id="v-checking" aria-label="Checking Account">
+      <div class="bar"><button class="back" type="button" aria-label="Back"><svg><use href="#i-back"/></svg></button><h1>Checking Account</h1></div>
       <div class="scroll">
         <div class="bcard">
           <svg class="ghost"><use href="#logo"/></svg><span class="pat"></span>
           <span class="mark">buckme</span>
           <span class="amt" data-bind="checking">$1,100</span>
-          <span class="pill"><svg><use href="#i-card"/></svg>Limite $15K</span>
+          <span class="pill"><svg><use href="#i-card"/></svg>Limit $15K</span>
         </div>
       </div>
       <div class="sheet">
         <span class="grab"></span>
-        <button class="btn primary" type="button" data-go="contacts">Paga qualcuno</button>
+        <button class="btn primary" type="button" data-go="contacts">Pay Someone</button>
         <button class="btn" type="button" data-go="amount-save">Buck Yourself</button>
-        <button class="btn" type="button" data-go="tx">Vedi transazioni</button>
+        <button class="btn" type="button" data-go="tx">View Transactions</button>
       </div>
     </section>
 
     <!-- Amount -->
-    <section class="view" id="v-amount" aria-label="Importo">
-      <div class="bar"><button class="back" type="button" aria-label="Indietro"><svg><use href="#i-back"/></svg></button><h1>Importo</h1></div>
+    <section class="view" id="v-amount" aria-label="Amount">
+      <div class="bar"><button class="back" type="button" aria-label="Back"><svg><use href="#i-back"/></svg></button><h1>Amount</h1></div>
       <div class="scroll">
-        <label class="bigamt" for="amt"><span>$</span><input id="amt" type="number" inputmode="numeric" min="1" step="1" value="100" aria-label="Importo in dollari"></label>
+        <label class="bigamt" for="amt"><span>$</span><input id="amt" type="number" inputmode="numeric" min="1" step="1" value="100" aria-label="Amount in dollars"></label>
         <div class="accts" id="accts"></div>
         <p class="toast" id="amt-msg" role="status"></p>
       </div>
       <div class="sheet">
         <span class="grab"></span>
         <button class="btn primary" type="button" id="confirm">Buck Yourself</button>
-        <button class="btn" type="button" data-back>Annulla</button>
+        <button class="btn" type="button" data-back>Cancel</button>
       </div>
     </section>
 
     <!-- Contacts -->
-    <section class="view" id="v-contacts" aria-label="Paga qualcuno">
-      <div class="bar"><button class="back" type="button" aria-label="Indietro"><svg><use href="#i-back"/></svg></button><h1>Paga qualcuno</h1></div>
+    <section class="view" id="v-contacts" aria-label="Pay Someone">
+      <div class="bar"><button class="back" type="button" aria-label="Back"><svg><use href="#i-back"/></svg></button><h1>Pay Someone</h1></div>
       <div class="scroll" id="contacts"></div>
     </section>
 
     <!-- Transactions -->
-    <section class="view" id="v-tx" aria-label="Transazioni">
-      <div class="bar"><button class="back" type="button" aria-label="Indietro"><svg><use href="#i-back"/></svg></button><h1>Transazioni</h1></div>
+    <section class="view" id="v-tx" aria-label="Transactions">
+      <div class="bar"><button class="back" type="button" aria-label="Back"><svg><use href="#i-back"/></svg></button><h1>Transactions</h1></div>
       <div class="scroll" id="txlist"></div>
     </section>
 
     <!-- ATM -->
     <section class="view" id="v-atm" aria-label="ATM">
-      <div class="bar"><button class="back" type="button" aria-label="Indietro"><svg><use href="#i-back"/></svg></button><h1>Sportello ATM</h1></div>
+      <div class="bar"><button class="back" type="button" aria-label="Back"><svg><use href="#i-back"/></svg></button><h1>ATM</h1></div>
       <div class="scroll">
         <div class="bcard">
           <svg class="ghost"><use href="#logo"/></svg><span class="pat"></span>
           <span class="mark">buckme</span>
           <span class="amt" data-bind="cash">$2,098</span>
-          <span class="pill"><svg><use href="#i-card"/></svg>Contanti in tasca</span>
+          <span class="pill"><svg><use href="#i-card"/></svg>Cash on hand</span>
         </div>
-        <div class="row"><span class="who" style="background:var(--brand)">1</span><span class="meta"><strong>Ocean Drive, Vice Beach</strong><small>150 m</small></span></div>
-        <div class="row"><span class="who" style="background:var(--brand)">2</span><span class="meta"><strong>Torre Buckme, Downtown</strong><small>500 m</small></span></div>
-        <div class="row"><span class="who" style="background:var(--brand)">3</span><span class="meta"><strong>Port Gellhorn, Molo 4</strong><small>1,8 km</small></span></div>
+        <div class="row"><span class="who" style="background:var(--brand)">1</span><span class="meta"><strong>Ocean Drive, Vice Beach</strong><small>0.1 mi</small></span></div>
+        <div class="row"><span class="who" style="background:var(--brand)">2</span><span class="meta"><strong>Buckme Tower, Downtown</strong><small>0.3 mi</small></span></div>
+        <div class="row"><span class="who" style="background:var(--brand)">3</span><span class="meta"><strong>Port Gellhorn, Pier 4</strong><small>1.1 mi</small></span></div>
         <p class="toast" id="atm-msg" role="status"></p>
       </div>
       <div class="sheet">
         <span class="grab"></span>
-        <button class="btn primary" type="button" id="dep">Deposita tutti i contanti</button>
-        <button class="btn" type="button" id="wit">Preleva $500</button>
+        <button class="btn primary" type="button" id="dep">Deposit All Cash</button>
+        <button class="btn" type="button" id="wit">Withdraw $500</button>
       </div>
     </section>
 
@@ -288,15 +288,15 @@ button { font: inherit; cursor: pointer; }
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var S = { checking: 1100, savings: 600, cash: 2098, goal: 5000, tx: [
-    { t: "Pagamento da Cal", s: "Ieri", v: 250 },
-    { t: "Benzina — Lazy Gator", s: "Lun", v: -42 },
-    { t: "Buck Yourself → Risparmi di famiglia", s: "Dom", v: -100 }
+    { t: "Payment from Cal", s: "Yesterday", v: 250 },
+    { t: "Gas — Lazy Gator", s: "Mon", v: -42 },
+    { t: "Buck Yourself → Family Savings", s: "Sun", v: -100 }
   ] };
   var contacts = [
     { n: "Lucia", c: "#c2467e" }, { n: "Cal", c: "#4f7bd8" }, { n: "Boobie", c: "#d38a2e" },
     { n: "Dre'Quan", c: "#2f9e7a" }, { n: "Brian", c: "#7c6a52" }
   ];
-  var fmt = function (v) { return "$" + Math.round(v).toLocaleString("it-IT"); };
+  var fmt = function (v) { return "$" + Math.round(v).toLocaleString("en-US"); };
   var stack = ["splash"], mode = { kind: "save", dir: "in", to: null };
 
   function mascot(level) {
@@ -324,11 +324,11 @@ button { font: inherit; cursor: pointer; }
     var pct = Math.min(100, S.savings / S.goal * 100);
     $("prog-home").style.width = pct + "%";
     var left = S.goal - S.savings;
-    $("next-goal").textContent = left > 0 ? fmt(left) + " al prossimo obiettivo" : "Obiettivo raggiunto!";
+    $("next-goal").textContent = left > 0 ? fmt(left) + " to next goal" : "Goal reached!";
     $("mascot").innerHTML = mascot(S.savings <= 0 ? 0 : left > 0 ? 1 : 2);
     $("txlist").innerHTML = S.tx.length ? S.tx.map(function (x) {
       return '<div class="row"><span class="meta"><strong>' + x.t + '</strong><small>' + x.s + '</small></span><span class="val ' + (x.v > 0 ? "in" : "out") + '">' + (x.v > 0 ? "+" : "−") + fmt(Math.abs(x.v)) + '</span></div>';
-    }).join("") : '<p class="empty">Nessuna transazione</p>';
+    }).join("") : '<p class="empty">No transactions yet</p>';
     if (current() === "amount") renderAmount();
   }
 
@@ -339,23 +339,23 @@ button { font: inherit; cursor: pointer; }
     if (mode.kind === "save") {
       var fromC = mode.dir === "in";
       var c = S.checking + (fromC ? -a : a), s = S.savings + (fromC ? a : -a);
-      if (c < 0 || s < 0) { ok = false; msg = "Saldo insufficiente in " + (fromC ? "Conto corrente" : "Risparmi di famiglia") + "."; }
+      if (c < 0 || s < 0) { ok = false; msg = "Not enough money in " + (fromC ? "Checking Account" : "Family Savings") + "."; }
       var pct = Math.max(0, Math.min(100, s / S.goal * 100));
-      var rowC = '<div class="acct"><span class="ic card"><svg><use href="#logo"/></svg></span><p>Conto corrente<b>' + fmt(Math.max(0, c)) + '</b></p></div>';
-      var rowS = '<div class="acct"><span class="ic save"><svg><use href="#i-pig"/></svg></span><p>Risparmi di famiglia<b>' + fmt(Math.max(0, s)) + '</b><small>Obiettivo $' + (S.goal / 1000) + 'K</small><span class="prog" style="display:block"><b style="width:' + pct + '%"></b></span></p></div>';
+      var rowC = '<div class="acct"><span class="ic card"><svg><use href="#logo"/></svg></span><p>Checking Account<b>' + fmt(Math.max(0, c)) + '</b></p></div>';
+      var rowS = '<div class="acct"><span class="ic save"><svg><use href="#i-pig"/></svg></span><p>Family Savings<b>' + fmt(Math.max(0, s)) + '</b><small>Goal $' + (S.goal / 1000) + 'K</small><span class="prog" style="display:block"><b style="width:' + pct + '%"></b></span></p></div>';
       html = (fromC ? rowC + '<hr>' + rowS : rowS + '<hr>' + rowC) +
-        '<button class="swap" type="button" id="swap" aria-label="Inverti direzione"><svg><use href="#i-down"/></svg></button>';
+        '<button class="swap" type="button" id="swap" aria-label="Switch direction"><svg><use href="#i-down"/></svg></button>';
       $("confirm").textContent = "Buck Yourself";
     } else {
       var after = S.checking - a;
-      if (after < 0) { ok = false; msg = "Saldo insufficiente nel Conto corrente."; }
-      if (a > 15000) { ok = false; msg = "Hai superato il limite di $15K."; }
+      if (after < 0) { ok = false; msg = "Not enough money in Checking Account."; }
+      if (a > 15000) { ok = false; msg = "Over your $15K limit."; }
       var ct = mode.to;
-      html = '<div class="acct"><span class="ic card"><svg><use href="#logo"/></svg></span><p>Conto corrente<b>' + fmt(Math.max(0, after)) + '</b></p></div><hr>' +
-        '<div class="acct"><span class="ic" style="background:' + ct.c + ';color:#fff;border-radius:50%;width:30px;height:30px;font-weight:800">' + ct.n[0] + '</span><p>A ' + ct.n + '<b>+' + fmt(a) + '</b></p></div>';
-      $("confirm").textContent = "Paga " + ct.n;
+      html = '<div class="acct"><span class="ic card"><svg><use href="#logo"/></svg></span><p>Checking Account<b>' + fmt(Math.max(0, after)) + '</b></p></div><hr>' +
+        '<div class="acct"><span class="ic" style="background:' + ct.c + ';color:#fff;border-radius:50%;width:30px;height:30px;font-weight:800">' + ct.n[0] + '</span><p>To ' + ct.n + '<b>+' + fmt(a) + '</b></p></div>';
+      $("confirm").textContent = "Pay " + ct.n;
     }
-    if (a === 0) { ok = false; msg = "Inserisci un importo."; }
+    if (a === 0) { ok = false; msg = "Enter an amount."; }
     $("accts").innerHTML = html;
     $("amt-msg").textContent = msg;
     $("confirm").disabled = !ok;
@@ -396,23 +396,23 @@ button { font: inherit; cursor: pointer; }
   $("confirm").addEventListener("click", function () {
     var a = amount(); if (!a) return;
     if (mode.kind === "save") {
-      if (mode.dir === "in") { S.checking -= a; S.savings += a; S.tx.unshift({ t: "Buck Yourself → Risparmi di famiglia", s: "Adesso", v: -a }); }
-      else { S.savings -= a; S.checking += a; S.tx.unshift({ t: "Risparmi di famiglia → Conto corrente", s: "Adesso", v: a }); }
+      if (mode.dir === "in") { S.checking -= a; S.savings += a; S.tx.unshift({ t: "Buck Yourself → Family Savings", s: "Just now", v: -a }); }
+      else { S.savings -= a; S.checking += a; S.tx.unshift({ t: "Family Savings → Checking", s: "Just now", v: a }); }
     } else {
-      S.checking -= a; S.tx.unshift({ t: "Pagato a " + mode.to.n, s: "Adesso", v: -a });
+      S.checking -= a; S.tx.unshift({ t: "Paid " + mode.to.n, s: "Just now", v: -a });
     }
     home(); render();
   });
 
   $("dep").addEventListener("click", function () {
-    if (S.cash <= 0) { $("atm-msg").textContent = "Non hai contanti da depositare."; return; }
-    S.tx.unshift({ t: "Deposito ATM", s: "Adesso", v: S.cash }); S.checking += S.cash; S.cash = 0;
-    $("atm-msg").textContent = "Contanti depositati."; render();
+    if (S.cash <= 0) { $("atm-msg").textContent = "No cash on hand to deposit."; return; }
+    S.tx.unshift({ t: "ATM deposit", s: "Just now", v: S.cash }); S.checking += S.cash; S.cash = 0;
+    $("atm-msg").textContent = "Cash deposited."; render();
   });
   $("wit").addEventListener("click", function () {
-    if (S.checking < 500) { $("atm-msg").textContent = "Saldo insufficiente nel Conto corrente."; return; }
-    S.checking -= 500; S.cash += 500; S.tx.unshift({ t: "Prelievo ATM", s: "Adesso", v: -500 });
-    $("atm-msg").textContent = "Prelevati $500."; render();
+    if (S.checking < 500) { $("atm-msg").textContent = "Not enough money in Checking Account."; return; }
+    S.checking -= 500; S.cash += 500; S.tx.unshift({ t: "ATM withdrawal", s: "Just now", v: -500 });
+    $("atm-msg").textContent = "Withdrew $500."; render();
   });
 
   render();
